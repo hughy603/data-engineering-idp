@@ -10,12 +10,10 @@ dagster-user-deployments:
     - name: "analytics-jobs"
       image:
         repository: "analytics-jobs"
-        tag: test
-
-        # TODO: Set Always if not local
+        tag: v0.0.2
         pullPolicy: IfNotPresent
 
       dagsterApiGrpcArgs:
         - "--package-name"
         - "analytics_jobs"
-      port: 3030
+      port: 4000
