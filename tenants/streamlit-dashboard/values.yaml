@@ -1,0 +1,17 @@
+image:
+  tag: v0.0.2
+
+# Override the default Dagster command
+command:
+  [
+    "streamlit",
+    "run",
+    "app.py",
+    "--server.port",
+    "8501",
+    "--server.address",
+    "0.0.0.0",
+  ]
+
+platform:
+  servicePort: 8501

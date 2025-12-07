@@ -1,0 +1,55 @@
+version: "3"
+
+vars:
+  CLUSTER_NAME: dagster
+
+tasks:
+  default:
+    cmds:
+      - task: list
+
+  lint:
+    desc: Lint Helm charts and Python code
+    cmds:
+      - echo "Linting Helm Chart..."
+      - helm lint ./charts/data-product
+      - echo "Linting Python Code..."
+      - ruff check .
+
+  format:
+    desc: Format Python code
+    cmds:
+      - echo "Formatting Python Code..."
+      - uvx ruff format .
+      - uvx ruff check --fix .
+
+  list:
+    desc: List available tenants
+    cmds:
+      - powershell -Command "Get-ChildItem tenants -Name"
+
+  build:
+    desc: "Build, Load, and Update a tenant. Usage: task build TENANT=streamlit-dashboard TAG=v0.0.2"
+    vars:
+      TENANT: "{{.TENANT}}"
+      TAG: "{{.TAG}}"
+    preconditions:
+      - sh: 'if [ -z "{{.TENANT}}" ]; then exit 1; fi'
+        msg: "TENANT variable is required"
+      - sh: 'if [ -z "{{.TAG}}" ]; then exit 1; fi'
+        msg: "TAG variable is required"
+    cmds:
+      - echo "Building {{.TENANT}}:{{.TAG}}"
+      - docker build -t {{.TENANT}}:{{.TAG}} ./tenants/{{.TENANT}}
+      - echo "Loading into Kind cluster '{{.CLUSTER_NAME}}'"
+      - kind load docker-image {{.TENANT}}:{{.TAG}} --name {{.CLUSTER_NAME}}
+      - task: update-values
+        vars: { TENANT: "{{.TENANT}}", TAG: "{{.TAG}}" }
+
+  update-values:
+    internal: true
+    desc: Update the tag in values.yaml
+    cmds:
+      - >-
+        powershell -Command "(Get-Content ./tenants/{{.TENANT}}/values.yaml) -replace 'tag:\s*.*', 'tag: {{.TAG}}' | Set-Content ./tenants/{{.TENANT}}/values.yaml"
+      - echo "Updated tenants/{{.TENANT}}/values.yaml to {{.TAG}}"

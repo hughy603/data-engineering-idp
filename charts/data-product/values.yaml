@@ -10,6 +10,9 @@ image:
 # The python package to load (e.g. "analytics_jobs")
 packageName: ""
 
+# Optional: Override the default command (default is dagster api grpc)
+command: []
+
 resources:
   requests:
     memory: "256Mi"

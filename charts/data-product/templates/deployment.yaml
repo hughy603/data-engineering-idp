@@ -21,7 +21,12 @@ spec:
         - name: {{ include "data-product.fullname" . }}
           image: "{{ include "data-product.imageRepository" . }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if .Values.command }}
+          command:
+            {{- toYaml .Values.command | nindent 12 }}
+          {{- else }}
           command: ["dagster", "api", "grpc", "-h", "0.0.0.0", "-p", "{{ .Values.platform.servicePort }}", "--package-name", "{{ include "data-product.pythonPackage" . }}"]
+          {{- end }}
           ports:
             - containerPort: {{ .Values.platform.servicePort }}
               name: grpc
