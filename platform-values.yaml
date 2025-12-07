@@ -1,0 +1,21 @@
+dagsterWebserver:
+  service:
+    type: ClusterIP
+
+postgresql:
+  enabled: true
+
+dagster-user-deployments:
+  deployments:
+    - name: "analytics-jobs"
+      image:
+        repository: "analytics-jobs"
+        tag: test
+
+        # TODO: Set Always if not local
+        pullPolicy: IfNotPresent
+
+      dagsterApiGrpcArgs:
+        - "--package-name"
+        - "analytics_jobs"
+      port: 3030
