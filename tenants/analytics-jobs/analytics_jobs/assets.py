@@ -23,11 +23,11 @@ def my_second_asset(context: AssetExecutionContext):
 
 
 @asset
-def raw_data(context: AssetExecutionContext, data_platform: DataPlatformResource):
+def raw_data(context: AssetExecutionContext, source_db: DataPlatformResource):
     """
     Ingests raw data using the data platform resource.
     """
-    conn = data_platform.get_connection()
+    conn = source_db.get_connection()
     context.log.info(f"Ingesting raw data using: {conn}")
     return {"data": [1, 2, 3, 4, 5], "source": "raw"}
 

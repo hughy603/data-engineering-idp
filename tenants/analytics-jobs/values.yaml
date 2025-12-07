@@ -1,10 +1,8 @@
-deployments:
-  - name: "analytics-jobs"
-    image:
-      repository: "analytics-jobs"
-      tag: v0.0.3
-      pullPolicy: IfNotPresent
-    dagsterApiGrpcArgs:
-      - "--package-name"
-      - "analytics_jobs"
-    port: 4000
+image:
+  tag: v0.0.4
+
+needsS3: false
+
+env:
+  SOURCE_DB_CONN_STRING: "postgresql://localhost:5432/mydb"
+  SOURCE_DB_USERNAME: "admin"
