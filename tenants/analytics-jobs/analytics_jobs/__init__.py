@@ -8,7 +8,7 @@ from .assets import (
     daily_metric,
 )
 from .resources import DataPlatformResource
-from .schedules import daily_schedule
+from .schedules import basic_schedule, partition_schedule
 
 
 defs = Definitions(
@@ -18,5 +18,5 @@ defs = Definitions(
             conn_string="postgresql://localhost:5432/mydb", username="admin"
         )
     },
-    schedules=[daily_schedule],
+    schedules=[basic_schedule, partition_schedule],
 )
