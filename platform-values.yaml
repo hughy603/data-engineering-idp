@@ -1,19 +1,17 @@
 dagsterWebserver:
   service:
     type: ClusterIP
+  workspace:
+    enabled: true
+    servers:
+      - host: "analytics-jobs"
+        port: 4000
+        name: "analytics-jobs"
 
 postgresql:
   enabled: true
 
 dagster-user-deployments:
-  deployments:
-    - name: "analytics-jobs"
-      image:
-        repository: "analytics-jobs"
-        tag: v0.0.2
-        pullPolicy: IfNotPresent
-
-      dagsterApiGrpcArgs:
-        - "--package-name"
-        - "analytics_jobs"
-      port: 4000
+  enabled: true
+  enableSubchart: false
+  deployments: []

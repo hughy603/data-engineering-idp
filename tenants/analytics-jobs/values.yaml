@@ -1,0 +1,10 @@
+deployments:
+  - name: "analytics-jobs"
+    image:
+      repository: "analytics-jobs"
+      tag: v0.0.3
+      pullPolicy: IfNotPresent
+    dagsterApiGrpcArgs:
+      - "--package-name"
+      - "analytics_jobs"
+    port: 4000
