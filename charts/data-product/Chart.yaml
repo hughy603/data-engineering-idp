@@ -1,0 +1,6 @@
+apiVersion: v2
+name: data-product
+description: A simplified, opinionated Helm chart for Data Engineering IDP tenants.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

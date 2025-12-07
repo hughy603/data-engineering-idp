@@ -1,0 +1,26 @@
+# Default values for data-product.
+# This should be the ONLY place where "Platform defaults" live.
+
+name: ""
+image:
+  repository: ""
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# The python package to load (e.g. "analytics_jobs")
+packageName: ""
+
+# Optional: Override the default command (default is dagster api grpc)
+command: []
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "100m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+# Standard Platform Vars
+platform:
+  servicePort: 4000
